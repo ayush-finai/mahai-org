@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { useLanguage } from '../LanguageContext'
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -15,16 +16,18 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const { language, setLanguage, t } = useLanguage()
+
   const navLinks = [
-    { to: '/', label: 'Home' },
-    { to: '/about', label: 'About' },
-    { to: '/pillars', label: 'Pillars' },
-    { to: '/use-cases', label: 'Use Cases' },
-    { to: '/research', label: 'Research' },
-    { to: '/responsible-ai', label: 'Responsible AI' },
-    { to: '/collaborate', label: 'Collaborate' },
-    { to: '/events', label: 'Events' },
-    { to: '/contact', label: 'Contact' },
+    { to: '/', labelKey: 'nav.home' },
+    { to: '/about', labelKey: 'nav.about' },
+    { to: '/pillars', labelKey: 'nav.pillars' },
+    { to: '/use-cases', labelKey: 'nav.useCases' },
+    { to: '/research', labelKey: 'nav.research' },
+    { to: '/responsible-ai', labelKey: 'nav.responsibleAI' },
+    { to: '/collaborate', labelKey: 'nav.collaborate' },
+    { to: '/events', labelKey: 'nav.events' },
+    { to: '/contact', labelKey: 'nav.contact' },
   ]
 
   return (
@@ -42,7 +45,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
@@ -55,18 +58,26 @@ export default function Navbar() {
                   }`
                 }
               >
-                {link.label}
+                {t(link.labelKey)}
               </NavLink>
             ))}
           </div>
 
-          {/* Desktop CTA Button */}
-          <div className="hidden md:block">
+          <div className="hidden md:flex items-center gap-3">
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="rounded-md border border-border bg-white px-3 py-2 text-sm text-navy focus:border-teal focus:outline-none"
+            >
+              <option value="mr">{t('language.marathi')}</option>
+              <option value="hi">{t('language.hindi')}</option>
+              <option value="en">{t('language.english')}</option>
+            </select>
             <Link
               to="/collaborate"
-              className="bg-navy-light hover:bg-navy text-white px-6 py-2.5 rounded-md font-semibold transition-all duration-200 hover:-translate-y-0.5 inline-block"
+              className="bg-navy-light hover:bg-navy text-white px-4 py-2 rounded-md text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 inline-block"
             >
-              Join Ecosystem
+              {t('cta.joinEcosystem')}
             </Link>
           </div>
 
@@ -95,15 +106,26 @@ export default function Navbar() {
                   }`
                 }
               >
-                {link.label}
+                {t(link.labelKey)}
               </NavLink>
             ))}
             <div className="px-4 py-3">
+              <select
+                value={language}
+                onChange={(e) => setLanguage(e.target.value)}
+                className="w-full rounded-md border border-border bg-white px-3 py-2 text-sm text-navy focus:border-teal focus:outline-none"
+              >
+                <option value="mr">{t('language.marathi')}</option>
+                <option value="hi">{t('language.hindi')}</option>
+                <option value="en">{t('language.english')}</option>
+              </select>
+            </div>
+            <div className="px-4 py-3">
               <Link
                 to="/collaborate"
-                className="w-full bg-navy-light hover:bg-navy text-white py-2.5 rounded-md font-semibold transition-all inline-block text-center"
+                className="w-full bg-navy-light hover:bg-navy text-white px-4 py-2 rounded-md font-semibold transition-all inline-block text-center"
               >
-                Join Ecosystem
+                {t('cta.joinEcosystem')}
               </Link>
             </div>
           </div>

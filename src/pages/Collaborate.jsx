@@ -10,53 +10,51 @@ import {
   ArrowRight,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import collaborateBanner from '../collabrate-banner.png'
+import { formatAmpersand } from '../utils/SimpleAmpersand'
+import { useLanguage } from '../LanguageContext'
 
 const collaborationCategories = [
   {
     icon: BookOpen,
-    title: 'Academia & Research',
-    description:
-      'Joint research programs, student partnerships, faculty collaborations, and academic publications on responsible AI.',
-    cta: 'Explore Academic Partnerships',
+    titleKey: 'collaborate.categories.academia',
+    descriptionKey: 'collaborate.categories.academiaDesc',
+    ctaKey: 'collaborate.categories.ctaAcademia',
   },
   {
     icon: Lightbulb,
-    title: 'Startups & Innovators',
-    description:
-      'Support for public-interest AI startups, innovation frameworks, and ecosystem mentorship for responsible innovation.',
-    cta: 'Connect With Startups',
+    titleKey: 'collaborate.categories.startups',
+    descriptionKey: 'collaborate.categories.startupsDesc',
+    ctaKey: 'collaborate.categories.ctaStartups',
   },
   {
     icon: Heart,
-    title: 'CSR & Foundations',
-    description:
-      'Corporate social responsibility collaborations, foundation partnerships, and funded research initiatives for public good.',
-    cta: 'CSR Partnership Opportunities',
+    titleKey: 'collaborate.categories.csr',
+    descriptionKey: 'collaborate.categories.csrDesc',
+    ctaKey: 'collaborate.categories.ctaCSR',
   },
   {
     icon: DollarSign,
-    title: 'BFSI & Industry',
-    description:
-      'Financial sector partnerships, responsible AI adoption, financial inclusion models, and industry collaborations.',
-    cta: 'Industry Partnerships',
+    titleKey: 'collaborate.categories.bfsi',
+    descriptionKey: 'collaborate.categories.bfsiDesc',
+    ctaKey: 'collaborate.categories.ctaBFSI',
   },
   {
     icon: Building2,
-    title: 'Governance & Institutions',
-    description:
-      'Government partnerships, institutional AI readiness programs, policy frameworks, and governance innovation.',
-    cta: 'Government Collaboration',
+    titleKey: 'collaborate.categories.governance',
+    descriptionKey: 'collaborate.categories.governanceDesc',
+    ctaKey: 'collaborate.categories.ctaGovernance',
   },
   {
     icon: Microscope,
-    title: 'Research Labs',
-    description:
-      'Institutional research collaborations, laboratory partnerships, data sharing agreements, and joint publications.',
-    cta: 'Research Lab Network',
+    titleKey: 'collaborate.categories.labs',
+    descriptionKey: 'collaborate.categories.labsDesc',
+    ctaKey: 'collaborate.categories.ctaLabs',
   },
 ]
 
 export default function Collaborate() {
+  const { t } = useLanguage()
   const [inquiryForm, setInquiryForm] = useState({
     name: '',
     email: '',
@@ -85,14 +83,21 @@ export default function Collaborate() {
   return (
     <div className="w-full">
       {/* Section 1: Hero */}
-      <section className="min-h-[60vh] bg-navy text-white flex items-center py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+      <section className="min-h-[60vh] relative text-white flex items-center py-16 overflow-hidden">
+        <img
+          src={collaborateBanner}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover object-center scale-110"
+        />
+        <div className="absolute inset-0 bg-navy/75" aria-hidden />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center relative z-10">
           <ScrollReveal delay={0}>
             <h1 className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
-              Collaborate With MAHA AI
+              {t('collaborate.heroTitle')}
             </h1>
             <p className="text-lg text-white leading-relaxed max-w-2xl mx-auto">
-              Join our growing ecosystem of researchers, institutions, innovators, and changemakers building responsible AI for public good.
+              {t('collaborate.heroDescription')}
             </p>
           </ScrollReveal>
         </div>
@@ -103,29 +108,29 @@ export default function Collaborate() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal delay={0} className="text-center mb-12">
             <h2 className="font-serif text-4xl font-bold text-navy">
-              Ways to Collaborate With Us
+              {t('collaborate.heading')}
             </h2>
             <p className="text-muted mt-4">
-              We welcome partnerships across academia, industry, government, and civil society
+              {t('collaborate.subtext')}
             </p>
           </ScrollReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {collaborationCategories.map((category, idx) => (
-              <ScrollReveal key={category.title} delay={idx * 100}>
-                <div className="bg-offwhite border border-border rounded-xl p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+              <ScrollReveal key={category.titleKey} delay={idx * 100}>
+                <div className="bg-sky/10 border border-border rounded-xl p-8 hover:bg-sky/20 hover:shadow-lg hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
                   <category.icon size={40} className="text-teal mb-4" />
                   <h3 className="font-serif text-xl font-semibold text-navy mb-3">
-                    {category.title}
+                    {formatAmpersand(t(category.titleKey))}
                   </h3>
                   <p className="text-muted text-sm leading-relaxed mb-6 flex-1">
-                    {category.description}
+                    {t(category.descriptionKey)}
                   </p>
                   <Link
                     to="/contact"
                     className="text-teal font-semibold text-sm inline-flex items-center gap-2 hover:gap-3 transition-all"
                   >
-                    {category.cta} <ArrowRight size={16} />
+                    {t(category.ctaKey)} <ArrowRight size={16} />
                   </Link>
                 </div>
               </ScrollReveal>

@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom'
 import { Linkedin, Twitter, Mail } from 'lucide-react'
+import { useLanguage } from '../LanguageContext'
 
 export default function Footer() {
+  const { t } = useLanguage()
   return (
     <footer className="bg-navy text-white pt-16 pb-8">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -14,7 +16,7 @@ export default function Footer() {
               <span className="font-serif font-bold text-2xl text-white"> AI</span>
             </div>
             <p className="text-sm text-gray-300 leading-relaxed mb-6">
-              A public-interest NGO advancing responsible AI for governance, welfare, and citizen empowerment across Maharashtra.
+              {t('footer.aboutText')}
             </p>
             <div className="flex gap-4">
               <a href="#" className="text-gray-300 hover:text-teal transition-colors">
@@ -31,26 +33,26 @@ export default function Footer() {
 
           {/* Col 2: Initiative */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6">Initiative</h4>
+            <h4 className="font-serif font-semibold text-lg mb-6">{t('footer.initiative')}</h4>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/about" className="text-gray-300 hover:text-teal transition-colors">
-                  About MAHA AI
+                  {t('footer.aboutMahaAI')}
                 </Link>
               </li>
               <li>
                 <Link to="/pillars" className="text-gray-300 hover:text-teal transition-colors">
-                  Five Pillars
+                  {t('footer.fivePillars')}
                 </Link>
               </li>
               <li>
                 <Link to="/research" className="text-gray-300 hover:text-teal transition-colors">
-                  Research
+                  {t('nav.research')}
                 </Link>
               </li>
               <li>
                 <Link to="/responsible-ai" className="text-gray-300 hover:text-teal transition-colors">
-                  Responsible AI
+                  {t('nav.responsibleAI')}
                 </Link>
               </li>
             </ul>
@@ -58,26 +60,26 @@ export default function Footer() {
 
           {/* Col 3: Ecosystem */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6">Ecosystem</h4>
+            <h4 className="font-serif font-semibold text-lg mb-6">{t('footer.ecosystem')}</h4>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/collaborate" className="text-gray-300 hover:text-teal transition-colors">
-                  Collaborations
+                  {t('footer.collaborations')}
                 </Link>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  CSR Partners
+                  {t('footer.csrPartners')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Academic Tie-ups
+                  {t('footer.academicTieups')}
                 </a>
               </li>
               <li>
                 <Link to="/events" className="text-gray-300 hover:text-teal transition-colors">
-                  Events
+                  {t('nav.events')}
                 </Link>
               </li>
             </ul>
@@ -85,26 +87,26 @@ export default function Footer() {
 
           {/* Col 4: Focus Areas */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6">Focus Areas</h4>
+            <h4 className="font-serif font-semibold text-lg mb-6">{t('footer.focusAreas')}</h4>
             <ul className="space-y-3 text-sm">
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Governance AI
+                  {t('footer.governanceAI')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Welfare Intelligence
+                  {t('footer.welfareIntelligence')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Financial Inclusion
+                  {t('footer.financialInclusion')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Citizen Protection
+                  {t('footer.citizenProtection')}
                 </a>
               </li>
             </ul>
@@ -112,26 +114,26 @@ export default function Footer() {
 
           {/* Col 5: Connect */}
           <div>
-            <h4 className="font-serif font-semibold text-lg mb-6">Connect</h4>
+            <h4 className="font-serif font-semibold text-lg mb-6">{t('footer.connect')}</h4>
             <ul className="space-y-3 text-sm">
               <li>
                 <Link to="/contact" className="text-gray-300 hover:text-teal transition-colors">
-                  Contact Us
+                  {t('footer.contactUs')}
                 </Link>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Volunteer Opportunities
+                  {t('footer.volunteerOpportunities')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Whitepapers
+                  {t('footer.whitepapers')}
                 </a>
               </li>
               <li>
                 <a href="#" className="text-gray-300 hover:text-teal transition-colors">
-                  Newsletter
+                  {t('footer.newsletter')}
                 </a>
               </li>
             </ul>
@@ -142,7 +144,7 @@ export default function Footer() {
         <div className="border-t border-gray-700 py-8">
           {/* Copyright */}
           <div className="text-sm text-gray-300 mb-4">
-            <p>&copy; 2024 MAHA AI. All rights reserved.</p>
+            <p>{t('footer.copyright')}</p>
           </div>
 
           {/* Disclaimer */}

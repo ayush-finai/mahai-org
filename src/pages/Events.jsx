@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Calendar, MapPin, ArrowRight } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import eventBanner from '../event-banner.png'
+import { formatAmpersand } from '../utils/SimpleAmpersand'
 
 const upcomingEvents = [
   {
@@ -75,11 +77,18 @@ export default function Events() {
   return (
     <div className="w-full">
       {/* Section 1: Hero */}
-      <section className="min-h-[60vh] bg-navy text-white flex items-center py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+      <section className="min-h-[60vh] relative text-white flex items-center py-16 overflow-hidden">
+        <img
+          src={eventBanner}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover object-center scale-110"
+        />
+        <div className="absolute inset-0 bg-navy/80" aria-hidden />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center relative z-10">
           <ScrollReveal delay={0}>
             <h1 className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
-              Workshops, Dialogues & Public Innovation Events
+              {formatAmpersand('Workshops, Dialogues & Public Innovation Events')}
             </h1>
             <p className="text-lg text-gray-200 leading-relaxed max-w-2xl mx-auto">
               Join us for conversations, learning sessions, and innovation challenges across Maharashtra.
@@ -121,7 +130,7 @@ export default function Events() {
                   {/* Content */}
                   <div className="p-8 flex flex-col flex-1">
                     <h3 className="font-serif text-xl font-semibold text-navy mb-3">
-                      {event.title}
+                      {formatAmpersand(event.title)}
                     </h3>
                     <p className="text-muted text-sm leading-relaxed mb-6 flex-1">
                       {event.description}
@@ -182,7 +191,7 @@ export default function Events() {
 
                   {/* Title & Description */}
                   <h3 className="font-serif text-xl font-semibold text-navy mb-3">
-                    {event.title}
+                    {formatAmpersand(event.title)}
                   </h3>
                   <p className="text-muted text-sm leading-relaxed mb-4">
                     {event.description}

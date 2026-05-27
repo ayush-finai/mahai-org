@@ -1,15 +1,17 @@
 import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import {
-  Shield,
-  BarChart3,
-  BookOpen,
-  Brain,
-  Handshake,
   Check,
   ArrowRight,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import pillarBanner from '../pillar-banner.png'
+import { formatAmpersand } from '../utils/SimpleAmpersand'
+import responsibleGovernance from '../responsible-governance.png'
+import financeAI from '../fianance-ai.png'
+import publicInnovation from '../public-innovation.png'
+import capacityBuilding from '../capacity-buliding.png'
+import collaborative from '../collabrative.png'
 
 const pillarsData = [
   {
@@ -23,7 +25,7 @@ const pillarsData = [
       'Institutional accountability',
       'DPDP & regulatory compliance',
     ],
-    icon: Shield,
+    image: responsibleGovernance,
   },
   {
     num: '02',
@@ -36,7 +38,7 @@ const pillarsData = [
       'Financial inclusion frameworks',
       'Economic vulnerability assessment',
     ],
-    icon: BarChart3,
+    image: financeAI,
   },
   {
     num: '03',
@@ -49,7 +51,7 @@ const pillarsData = [
       'Policy whitepapers',
       'Open problems identification',
     ],
-    icon: BookOpen,
+    image: publicInnovation,
   },
   {
     num: '04',
@@ -62,7 +64,7 @@ const pillarsData = [
       'AI literacy for citizens',
       'Organizational readiness',
     ],
-    icon: Brain,
+    image: capacityBuilding,
   },
   {
     num: '05',
@@ -75,7 +77,7 @@ const pillarsData = [
       'Institutional networks',
       'Community engagement',
     ],
-    icon: Handshake,
+    image: collaborative,
   },
 ]
 
@@ -87,8 +89,15 @@ export default function Pillars() {
   return (
     <div className="w-full">
       {/* Section 1: Hero */}
-      <section className="min-h-[60vh] bg-navy text-white flex items-center py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+      <section className="min-h-[60vh] relative text-white flex items-center py-16 overflow-hidden">
+        <img
+          src={pillarBanner}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover object-center scale-110"
+        />
+        <div className="absolute inset-0 bg-navy/80" aria-hidden />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center relative z-10">
           <ScrollReveal delay={0}>
             <h1 className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Five Institutional Pillars of MAHA AI
@@ -121,7 +130,7 @@ export default function Pillars() {
                       Pillar {pillar.num}
                     </div>
                     <h2 className="font-serif text-4xl font-bold text-navy mb-6">
-                      {pillar.title}
+                      {formatAmpersand(pillar.title)}
                     </h2>
                     <p className="text-base text-[#1A1F2E] leading-relaxed mb-8">
                       {pillar.description}
@@ -148,13 +157,15 @@ export default function Pillars() {
                     </Link>
                   </div>
 
-                  {/* Icon Circle */}
+                  {/* Pillar Visual */}
                   <div className={isEven ? '' : 'lg:[direction:ltr]'}>
                     <ScrollReveal delay={200}>
                       <div className="flex justify-center lg:justify-end">
-                        <div className="w-64 h-64 bg-navy rounded-full flex items-center justify-center">
-                          <pillar.icon size={96} className="text-teal" />
-                        </div>
+                        <img
+                          src={pillar.image}
+                          alt={pillar.title}
+                          className="w-full h-auto max-w-sm rounded-lg shadow-lg object-cover"
+                        />
                       </div>
                     </ScrollReveal>
                   </div>

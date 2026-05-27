@@ -11,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import useCasesBanner from '../use-cases-banner.png'
 
 const useCasesData = [
   {
@@ -161,8 +162,15 @@ export default function UseCases() {
   return (
     <div className="w-full">
       {/* Section 1: Hero */}
-      <section className="min-h-[60vh] bg-navy text-white flex items-center py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+      <section className="min-h-[60vh] relative text-white flex items-center py-16 overflow-hidden">
+        <img
+          src={useCasesBanner}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover object-center scale-110"
+        />
+        <div className="absolute inset-0 bg-navy/80" aria-hidden />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center relative z-10">
           <ScrollReveal delay={0}>
             <div className="text-xs uppercase tracking-[0.2em] text-teal font-semibold mb-4">
               AI in Action

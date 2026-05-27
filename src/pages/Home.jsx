@@ -15,10 +15,14 @@ import {
   Zap,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import { formatAmpersand } from '../utils/SimpleAmpersand'
+import { useLanguage } from '../LanguageContext'
 
 const indiaAiLogo = new URL('../india-ai-logo.png', import.meta.url).href
 
 export default function Home() {
+  const { t } = useLanguage()
+
   useEffect(() => {
     document.title = 'Home — MAHA AI'
   }, [])
@@ -53,14 +57,14 @@ export default function Home() {
                 className="font-serif text-5xl md:text-6xl font-bold text-white leading-tight mt-4 animate-fade-up"
                 style={{ animationDelay: '150ms' }}
               >
-                Building Responsible AI Infrastructure for Public Good
+                {t('home.heroTitle')}
               </h1>
 
               <p
                 className="text-lg text-white leading-relaxed mt-6 animate-fade-up"
                 style={{ animationDelay: '300ms' }}
               >
-                MAHA AI is a collaborative NGO initiative focused on advancing responsible, explainable, and citizen-centric AI for governance, welfare, research, financial inclusion, and public innovation across Maharashtra.
+                {t('home.heroSubtitle')}
               </p>
 
               <div
@@ -128,7 +132,7 @@ export default function Home() {
             ].map((label) => (
               <div
                 key={label}
-                className="bg-gray-100 rounded-lg h-16 flex items-center justify-center text-muted text-sm font-medium text-center px-2"
+                className="bg-sky-100 rounded-lg h-16 flex items-center justify-center text-muted text-sm font-medium text-center px-2"
               >
                 {label}
               </div>
@@ -236,7 +240,7 @@ export default function Home() {
                     Pillar {pillar.num}
                   </div>
                   <h3 className="font-serif text-xl font-semibold text-navy mb-3">
-                    {pillar.title}
+                    {formatAmpersand(pillar.title)}
                   </h3>
                   <p className="text-muted text-sm mb-6">{pillar.desc}</p>
                   <Link

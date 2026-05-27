@@ -11,6 +11,7 @@ import Collaborate from './pages/Collaborate'
 import Events from './pages/Events'
 import ResponsibleAI from './pages/ResponsibleAI'
 import Contact from './pages/Contact'
+import { LanguageProvider } from './LanguageContext'
 
 function ScrollToTop() {
   const { pathname } = useLocation()
@@ -23,24 +24,26 @@ function ScrollToTop() {
 export default function App() {
   return (
     <BrowserRouter>
-      <ScrollToTop />
-      <div className="font-sans min-h-screen flex flex-col">
-        <Navbar />
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/pillars" element={<Pillars />} />
-            <Route path="/use-cases" element={<UseCases />} />
-            <Route path="/research" element={<Research />} />
-            <Route path="/collaborate" element={<Collaborate />} />
-            <Route path="/events" element={<Events />} />
-            <Route path="/responsible-ai" element={<ResponsibleAI />} />
-            <Route path="/contact" element={<Contact />} />
-          </Routes>
-        </main>
-        <Footer />
-      </div>
+      <LanguageProvider>
+        <ScrollToTop />
+        <div className="font-sans min-h-screen flex flex-col">
+          <Navbar />
+          <main className="flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/pillars" element={<Pillars />} />
+              <Route path="/use-cases" element={<UseCases />} />
+              <Route path="/research" element={<Research />} />
+              <Route path="/collaborate" element={<Collaborate />} />
+              <Route path="/events" element={<Events />} />
+              <Route path="/responsible-ai" element={<ResponsibleAI />} />
+              <Route path="/contact" element={<Contact />} />
+            </Routes>
+          </main>
+          <Footer />
+        </div>
+      </LanguageProvider>
     </BrowserRouter>
   )
 }

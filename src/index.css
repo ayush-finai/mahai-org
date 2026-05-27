@@ -60,3 +60,9 @@ body {
 .animate-slide-in-right {
   animation: slideInRight 0.5s ease forwards;
 }
+
+/* Simple ampersand styling */
+.font-sans {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+  font-weight: inherit;
+}

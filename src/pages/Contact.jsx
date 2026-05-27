@@ -9,6 +9,7 @@ import {
   ChevronUp,
 } from 'lucide-react'
 import ScrollReveal from '../components/ScrollReveal'
+import contactBanner from '../contact-banner.png'
 
 export default function Contact() {
   const [form, setForm] = useState({
@@ -110,8 +111,15 @@ export default function Contact() {
     return (
       <div className="w-full">
         {/* Hero */}
-        <section className="min-h-[60vh] bg-navy text-white flex items-center py-16">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+        <section className="min-h-[60vh] relative text-white flex items-center py-16 overflow-hidden">
+          <img
+            src={contactBanner}
+            alt=""
+            aria-hidden
+            className="absolute inset-0 w-full h-full object-cover object-center scale-110"
+          />
+          <div className="absolute inset-0 bg-navy/80" aria-hidden />
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center relative z-10">
             <CheckCircle size={64} className="text-teal mx-auto mb-6" />
             <h1 className="font-serif text-5xl font-bold mb-4">
               Message Sent!
@@ -134,8 +142,15 @@ export default function Contact() {
   return (
     <div className="w-full">
       {/* Section 1: Hero */}
-      <section className="min-h-[60vh] bg-navy text-white flex items-center py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center">
+      <section className="min-h-[60vh] relative text-white flex items-center py-16 overflow-hidden">
+        <img
+          src={contactBanner}
+          alt=""
+          aria-hidden
+          className="absolute inset-0 w-full h-full object-cover object-center scale-110"
+        />
+        <div className="absolute inset-0 bg-navy/80" aria-hidden />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full text-center relative z-10">
           <ScrollReveal delay={0}>
             <h1 className="font-serif text-5xl md:text-6xl font-bold leading-tight mb-6">
               Get In Touch
